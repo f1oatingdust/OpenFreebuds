@@ -30,16 +30,22 @@ class OfbHuaweiActionLongTapSplitHandler(OfbDriverHandlerHuawei):
         ("action", "noise_control_right"),
     ]
 
-    def __init__(self, w_left=True, w_right=False, w_in_call=False, w_anc=True, w_extra_options=False):
+    def __init__(self, w_left=True, w_right=False, w_in_call=False, w_anc=True, w_extra_options=False,
+                 options_map: dict[int, str] | None = None):
         self.w_left = w_left
         self.w_right = w_right
         self.w_in_call = w_in_call
         self.w_anc = w_anc
 
-        self._options_lt = {
-            -1: "tap_action_off",
-            10: "tap_action_switch_anc"
-        }
+        if options_map is not None:
+            # Explicit action codes for devices whose long-tap enum differs
+            # from the ANC-oriented default (e.g. FreeBuds SE 3)
+            self._options_lt = dict(options_map)
+        else:
+            self._options_lt = {
+                -1: "tap_action_off",
+                10: "tap_action_switch_anc"
+            }
         self._options_lt_call = {
             -1: "tap_action_off",
             0: "tap_action_answer"
@@ -51,7 +57,7 @@ class OfbHuaweiActionLongTapSplitHandler(OfbDriverHandlerHuawei):
             4: "noise_control_off_aw"
         }
 
-        if w_extra_options:
+        if w_extra_options and options_map is None:
             self._options_lt[0] = "tap_action_assistant"
             self._options_lt[18] = "tap_action_vol_up"
             self._options_lt[19] = "tap_action_vol_down"

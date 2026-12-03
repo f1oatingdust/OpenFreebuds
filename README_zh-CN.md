@@ -47,6 +47,7 @@ OpenFreebuds 让你在 PC 上直接控制华为 FreeBuds 等无线耳机的各�
   - **HUAWEI FreeBuds Pro 4** 通用
 - [HUAWEI FreeBuds SE](./docs/devices/HUAWEI_FreeBuds_SE.md)
 - [HUAWEI FreeBuds SE 2](./docs/devices/HUAWEI_FreeBuds_SE_2.md)
+- [HUAWEI FreeBuds SE 3](./docs/devices/HUAWEI_FreeBuds_SE_3.md)
 - [HUAWEI FreeBuds SE 4 ANC](./docs/devices/HUAWEI_FreeBuds_SE_4.md)
 - [HUAWEI FreeBuds Studio](./docs/devices/HUAWEI_FreeBuds_Studio.md)
 - [HUAWEI FreeClip](./docs/devices/HUAWEI_FreeClip.md)
